@@ -12,6 +12,17 @@ cd "${ROOT_DIR}"
 rm -rf "${APP_BUNDLE}"
 mkdir -p "${APP_BUNDLE}/Contents/MacOS" "${APP_BUNDLE}/Contents/Resources"
 
+if [[ -f "${ROOT_DIR}/assets/AppIcon.png" ]]; then
+    ICONSET="$(mktemp -d)/AppIcon.iconset"
+    mkdir -p "${ICONSET}"
+    for size in 16 32 128 256 512; do
+        sips -z "${size}" "${size}" "${ROOT_DIR}/assets/AppIcon.png" --out "${ICONSET}/icon_${size}x${size}.png" >/dev/null
+        sips -z "$((size * 2))" "$((size * 2))" "${ROOT_DIR}/assets/AppIcon.png" --out "${ICONSET}/icon_${size}x${size}@2x.png" >/dev/null
+    done
+    iconutil -c icns "${ICONSET}" -o "${APP_BUNDLE}/Contents/Resources/AppIcon.icns"
+    rm -rf "$(dirname "${ICONSET}")"
+fi
+
 if [[ "${MODE}" == "--universal" ]]; then
     echo "Building ${APP_NAME} ${VERSION} (build ${BUILD}, universal release)..."
     swift build -c release --arch arm64
@@ -37,6 +48,8 @@ cat > "${APP_BUNDLE}/Contents/Info.plist" << EOF
     <string>Borderline</string>
     <key>CFBundleExecutable</key>
     <string>Borderline</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>com.borderline.app</string>
     <key>CFBundleInfoDictionaryVersion</key>

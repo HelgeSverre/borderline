@@ -43,6 +43,13 @@ uninstall:
 [group('build')]
 reinstall: uninstall install
 
+# Regenerate assets/AppIcon.png from tools/icon.swift.
+[group('build')]
+icon variant="dashed-yellow":
+    swiftc -O tools/icon.swift -o /tmp/borderline-icon-gen
+    /tmp/borderline-icon-gen "$1" assets/AppIcon.png 1024
+    rm -f /tmp/borderline-icon-gen
+
 # ── test ──────────────────────────────────────────────────────────────
 
 # High-speed figure-8 motion tracking visual smoke test (captures in smoke-output/).

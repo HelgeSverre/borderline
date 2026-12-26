@@ -1,5 +1,7 @@
 # Borderline
 
+<img src="assets/AppIcon.png" width="128" alt="Borderline icon">
+
 [![CI](https://github.com/HelgeSverre/borderline/actions/workflows/ci.yml/badge.svg)](https://github.com/HelgeSverre/borderline/actions/workflows/ci.yml)
 [![Release](https://github.com/HelgeSverre/borderline/actions/workflows/release.yml/badge.svg)](https://github.com/HelgeSverre/borderline/actions/workflows/release.yml)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-0A84FF)
